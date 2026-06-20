@@ -1,24 +1,39 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import StatusTag from "./components/atoms/statusTag";
+import { TableHeader } from "./components/molecules/tableHeader";
+import type { TableHeaderFilter } from "./components/types/types";
+
+const tableHeaderFilters: TableHeaderFilter[] = [
+  {
+    label: "All",
+    action: () => {},
+  },
+  {
+    label: "Pending",
+    action: () => {},
+  },
+  {
+    label: "Running",
+    action: () => {},
+  },
+  {
+    label: "Completed",
+    action: () => {},
+  },
+  {
+    label: "Failed",
+    action: () => {},
+  },
+];
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div >
+      <TableHeader
+        title="Jobs"
+        filters={tableHeaderFilters}
+        subtitle="12 jobs auto-refreshing"
+      />
+      <StatusTag status="completed" />
     </div>
   );
 }
